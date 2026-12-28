@@ -1,0 +1,19 @@
+# 버전은 고정하지 않았습니다. 개발은 Google Colab(GPU)에서 진행했습니다.
+# rag.py(팀원 파트)까지 실행하려면 팀 레포의 requirements.txt도 설치하세요.
+numpy
+pandas
+pyarrow
+pillow
+pillow-heif
+torch
+transformers
+accelerate
+faiss-cpu
+rapidfuzz
+google-genai
+gradio
+# 노트북(수집, 전처리)용
+requests
+tqdm
+opencv-python-headless
+matplotlib

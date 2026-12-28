@@ -1,0 +1,15 @@
+.env
+__pycache__/
+.ipynb_checkpoints/
+.DS_Store
+# 용량이 크거나 노트북으로 다시 만들 수 있는 파일
+pill_chatbot/raw/
+pill_chatbot/images/
+pill_chatbot/test/
+pill_chatbot/test_raw/
+*.faiss
+*.npy
+*.npz
+*.parquet
+# 팀원 파트
+rag.py
