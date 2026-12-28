@@ -33,10 +33,12 @@ flowchart LR
 | 방식 | Top-1 | Top-3 |
 | --- | --- | --- |
 | SigLIP2만 | 15.2% | 15.2% |
-| Qwen2.5-VL-3B + SigLIP2 결합 | 27.3% | |
-| Gemini + SigLIP2 결합, 가중치 조정 | 66.7% | 66.7% |
-| 개선 전 기준 | 69.7% (23장) | 69.7% |
-| 최종 | 78.8% (26장) | 81.8% |
+| Gemini만 | 60.6% | 66.7% |
+| Qwen2.5-VL-3B + SigLIP2 결합 | 27.3% | 30.3% |
+| Gemini + SigLIP2 결합 | 63.6% | 63.6% |
+| 가중치 조정 후 | 66.7% | 66.7% |
+| 색과 모양 컬럼 인식 등을 고친 뒤 (개선 비교 기준) | 69.7% (23장) | 69.7% |
+| 최종 (자모 비교 + 각인 규칙 변경) | 78.8% (26장) | 81.8% |
 
 개선 전후 비교는 [eval/results.csv](eval/results.csv)와 [06_improve.ipynb](notebooks/06_improve.ipynb)에 있습니다.
 
@@ -52,6 +54,7 @@ DB 사진은 배경이 깨끗한 낱알 사진인데 실제 사진은 상자, �
 
 | 찾은 문제 | 바꾼 점 | 효과 |
 | --- | --- | --- |
+| 마스터 테이블의 색과 모양 컬럼명을 코드가 인식하지 못해 이 점수가 항상 0점 | 컬럼 인식 수정 | 가중치 0.2가 실제로 반영됨 (69.7%를 재기 전에 수정) |
 | VLM이 제품명을 한 글자만 잘못 읽어도 매칭 실패 (머슬렌정을 머슬린정으로) | 한글을 자모로 풀어서 비교 | Top-1 23장 → 26장, 상자 사진 11장 모두 정답 |
 | 읽은 각인 중 하나만 같아도 만점이라 "500"이 찍힌 약이 모두 동점 | 읽은 각인이 모두 맞아야 높은 점수 | Top-3 69.7% → 72.7%, Top-1은 그대로 (1장 맞히고 1장 놓침) |
 
@@ -87,7 +90,7 @@ DB 사진은 배경이 깨끗한 낱알 사진인데 실제 사진은 상자, �
 Google Colab GPU 환경에서 만들었습니다. 노트북 안의 드라이브 경로는 본인 경로로 바꿔야 합니다.
 
 1. `pip install -r requirements.txt`
-2. [팀 레포](https://github.com/gaeun-k/DRAG/tree/main/week6-integration/team1)의 `pill_chatbot/master.parquet`을 `pill_chatbot/`에 넣습니다.
+2. [팀 레포](https://github.com/gaeun-k/DRAG/tree/main/week6-integration/team1)의 `pill_chatbot/master.parquet`을 `pill_chatbot/`에 넣습니다. 이 파일은 컬럼명이 소문자라서, 노트북 01, 03, 03b, 04의 `KEY_COL = "ITEM_SEQ"`를 `"item_seq"`로 바꿔야 합니다.
 3. 노트북 01, 02, 03을 차례로 실행해 `pill_chatbot/index/`에 인덱스를 만듭니다. 01에는 공공데이터포털 키(`DATA_GO_KR_KEY`)가 필요합니다.
 4. 환경변수 `GEMINI_API_KEY`를 설정하고 실행합니다.
 

@@ -52,7 +52,7 @@ COL_CANDIDATES = {
     "color1": ["COLOR_CLASS1", "color1", "colorClass1", "color_class1", "color_front"],
     "color2": ["COLOR_CLASS2", "color2", "colorClass2", "color_class2", "color_back"],
     "shape": ["DRUG_SHAPE", "shape", "drugShape", "drug_shape"],
-    "image": ["ITEM_IMAGE", "image_url", "itemImage"],
+    "image": ["ITEM_IMAGE", "image_url", "itemImage", "item_image"],
 }
 
 COLOR_MAP = {"white": "하양", "yellow": "노랑", "orange": "주황", "pink": "분홍", "red": "빨강",
